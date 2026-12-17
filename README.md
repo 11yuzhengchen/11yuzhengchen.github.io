@@ -2,9 +2,19 @@
 
 **Bioinformatics · Zhejiang University**
 
-I study gastrointestinal cancer and *Helicobacter pylori* infection. I also work on clinical questions in maternal and fetal health. Here are four examples of how I use public data to explore molecular mechanisms and test how much an analysis depends on its assumptions.
+I study gastrointestinal cancer and *Helicobacter pylori* infection. I also work on clinical questions in maternal and fetal health. I use sequencing data to study how RNA is processed and structural models to see where those changes might matter. The examples below include public datasets and selected figures from experimental projects.
 
 [Google Scholar](https://scholar.google.com/citations?user=i-G_apIAAAAJ) · [ORCID](https://orcid.org/0000-0003-0192-0872) · [GitHub](https://github.com/11yuzhengchen)
+
+[CD36](#from-an-exon-to-a-protein-structure) · [Protein structures](#where-do-two-inhibitors-bind-otop1) · [Binding predictions](#evaluating-binding-predictions) · [Regulatory genomics](#do-sequence-predictions-overlap-experimental-evidence) · [Networks](#how-much-does-a-confidence-threshold-change-a-network) · [Enrichment](#which-genes-drive-the-enrichment-results) · [Microbiome](#paired-gut-samples) · [Metabolomics](#mouse-serum-metabolomics) · [Papers](#selected-publications)
+
+## From an exon to a protein structure
+
+Where does exon 6 sit in the folded CD36 protein? The four transcript models on the left encode two predicted protein sequences. On the right, I mapped the 60 amino acids encoded by exon 6 onto the [human CD36 crystal structure](https://www.rcsb.org/structure/5LGD).
+
+<img src="figures/cd36-2a.png" width="54%" alt="Four GENCODE v50 transcript models and two predicted CD36 sequences"> <img src="figures/cd36-2b.png" width="44%" alt="CD36 ectodomain with residues 144–203 in purple and palmitate in gold">
+
+The two residues flanking the purple segment are 21.8 Å apart in this structure. How the protein folds after exon skipping remains an open question. [Recalculate the distance from 5LGD](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/structure).
 
 ## Which splice events occur on the same RNA molecule?
 
@@ -15,6 +25,22 @@ Short reads reveal individual splice junctions in *CD36*. To see whether changes
 The heatmap shows six megakaryocyte libraries and five monocyte libraries. Two monocyte samples came from the same donor. I pooled those draws for the depth-matched detection analysis. The final panel shows predicted translation products. Confirming those proteins would require separate measurements.
 
 Data from [GSE159577](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159577), [GSE297994](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297994) and ENCODE experiments [384HOK](https://www.encodeproject.org/experiments/ENCSR384HOK/), [467YDA](https://www.encodeproject.org/experiments/ENCSR467YDA/), [992MUF](https://www.encodeproject.org/experiments/ENCSR992MUF/) and [000CUC](https://www.encodeproject.org/experiments/ENCSR000CUC/).
+
+## RNA leaders and ribosome footprints
+
+Two alternative first exons lead into different 5′ untranslated regions. I compared junction counts with transcript abundance across cell lines and primary cells. The tracks below show why total gene expression alone can miss a change in splice preference.
+
+[![Junction tracks and read coverage across cell types, with donor trajectories during differentiation](figures/cd36-leaders.png)](figures/cd36-leaders.png)
+
+[Cell line data](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA523380) · [Adult differentiation](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE183266) · [Cord blood RNA](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159577) · [Ribosome profiling](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE159578)
+
+The alternative leader contains an upstream AUG. I compared the fraction of RNA fragments and ribosome footprints using the downstream junction, then estimated where the ribosomes sat relative to that AUG. Counting distinct sequences separately shows how repeated footprints affect the apparent peak.
+
+<img src="figures/cd36-2e.png" width="52%" alt="Alternative RNA leaders and candidate upstream reading frame"> <img src="figures/cd36-2f.png" width="44%" alt="Junction use by donor and read type">
+
+[![Inferred ribosomal P sites by donor and counting method](figures/cd36-2g.png)](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/ribo)
+
+[Recreate the heatmap in R](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/ribo) · At position zero, the share of footprints falls in all three donors when each distinct sequence is counted once.
 
 ## Where do two inhibitors bind OTOP1?
 
@@ -28,6 +54,24 @@ A second example shows how the UBA domain of Cbl-b contacts ubiquitin. The overv
 
 [![Cbl-b UBA domain in complex with ubiquitin and a close-up of the interface](figures/ubiquitin.png)](figures/ubiquitin.png)
 
+These two views answer different questions about the same interface. The contact map shows which residue pairs approach within 5 Å. The dot plot ranks residues by the surface area buried when the two chains come together.
+
+<img src="figures/contacts.png" width="49%" alt="Interchain contact distances in 2OOB"> <img src="figures/area.png" width="49%" alt="Buried surface area on each side of the interface">
+
+## Evaluating binding predictions
+
+[![Docking search volume around the imatinib pocket of Abl kinase](figures/A01.png)](https://www.rcsb.org/structure/1IEP)
+
+The green box marks the search volume around the imatinib pocket in [Abl kinase](https://www.rcsb.org/structure/1IEP). A good fit to a pocket and an accurate estimate of binding affinity are separate prediction tasks.
+
+[![Cumulative distributions of ligand pose errors on two test sets](figures/A08.png)](figures/A08.png)
+
+I replotted the [DynamicBind benchmark](https://doi.org/10.1038/s41467-024-45461-2) to compare predicted poses with experimental structures. At any distance on the horizontal axis, the curves give the fraction of poses within that error. Poses beyond 5 Å still count toward the denominator.
+
+[![Calculated and measured binding free energies across three targets](figures/A16.png)](figures/A16.png)
+
+In this reanalysis of [Ross and colleagues’ data](https://doi.org/10.1038/s42004-023-01019-9), each point compares calculated and measured binding free energy for a ligand. Separate panels show how closely the predictions track the measurements for each protein.
+
 ## Do sequence predictions overlap experimental evidence?
 
 I scanned the human *GLS* promoter with [JASPAR](https://jaspar.elixir.no/) motifs and aligned orthologous regions with MAFFT. Four nominal matches fall in three regions. The brown outline marks the region examined by [Lukey and colleagues](https://doi.org/10.1038/ncomms11321).
@@ -40,11 +84,49 @@ The displayed P values are nominal. A motif match alone cannot establish JUN bin
 
 I matched 25 human dasatinib targets from [ChEMBL 37](https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL1421) to [Open Targets](https://platform.opentargets.org/disease/MONDO_0005233) records for non-small cell lung cancer. Twenty met the disease association cutoff of 0.10. The matrix shows which assays were available for each target.
 
-<img src="figures/assays.png" width="48%" alt="Coverage of IC50 and Kd measurements"> <img src="figures/network.png" width="48%" alt="STRING physical associations at a score of 0.7">
+<img src="figures/venn.png" width="48%" alt="Overlap of compound and disease targets"> <img src="figures/assays.png" width="48%" alt="Coverage of IC50 and Kd measurements">
+
+[![STRING physical associations at a score of 0.7](figures/network.png)](figures/network.png)
 
 Raising the [STRING](https://string-db.org/) physical association threshold from 0.4 to 0.7 reduces the edge count from 56 to 23. Six proteins have no qualifying links at 0.7, up from one at 0.4. These associations can reflect membership in a complex and cannot establish drug efficacy.
 
 [Reproduce the threshold comparison in Python](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/network)
+
+## Which genes drive the enrichment results?
+
+Two pathway names can point back to the same set of proteins. I paired enrichment plots with a membership matrix so that readers can see where the evidence overlaps.
+
+<img src="figures/go_bp.png" width="49%" alt="Gene Ontology biological process enrichment"> <img src="figures/pathway.png" width="49%" alt="KEGG pathway enrichment">
+
+[![Gene membership across the enriched KEGG pathways](figures/pathway_membership.png)](figures/pathway_membership.png)
+
+[Gene Ontology](https://geneontology.org/) · [KEGG](https://www.kegg.jp/) · The KEGG analysis used 17 annotated targets and a background of 9,295 annotated genes. Benjamini–Hochberg adjustment covered 354 eligible pathways.
+
+<img src="figures/go_mf.png" width="49%" alt="GO molecular functions"> <img src="figures/go_cc.png" width="49%" alt="GO cellular components">
+
+[Redraw all four enrichment plots in R](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/enrichment)
+
+## Paired gut samples
+
+[![Paired Bray–Curtis ordination of caecal and colonic communities](figures/pcoa.png)](figures/pcoa.png)
+
+Each line connects the caecal and colonic samples from one mouse. The 25 pairs span five experimental groups. Dispersion differed between sites, so the separation in this principal coordinates analysis may reflect both the spread and the centers of the two distributions.
+
+## Mouse serum metabolomics
+
+[![Volcano plot of 427 negative-ion annotations with the full range shown alongside the enlarged region](figures/volcano.png)](figures/volcano.png)
+
+I compared serum from six control mice and six mice in a model of chronic obstructive pulmonary disease. The overview keeps all 427 annotations in view. The enlarged region highlights three chemical classes. Colors identify classes regardless of statistical significance. The plotted P values are unadjusted.
+
+[![Row-standardized intensities of five metabolites in mouse serum](figures/metabolites.png)](figures/metabolites.png)
+
+Each column represents one mouse. Row standardization highlights variation across animals for each metabolite. The asterisks denote nominal P values below 0.05.
+
+## Pathway ranking
+
+[![Running enrichment score for the pentose phosphate pathway under two dissolved oxygen conditions](figures/gsea.png)](figures/gsea.png)
+
+This separate microbial analysis compares two dissolved oxygen conditions. The tick marks locate pathway genes in the ranked list. The positive enrichment score did not meet a 5% false discovery rate threshold (q = 0.102).
 
 ## Selected publications
 
