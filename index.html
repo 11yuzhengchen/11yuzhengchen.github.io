@@ -15,7 +15,7 @@ p:has(img){background:white;border:1px solid #dfe7e8;padding:1.5vw}
 p:not(:has(img)){max-width:75ch}li{margin:.75em 0}
 main>p:nth-of-type(4){padding:1em 0;border-block:1px solid #c7d7d7;line-height:2;font-size:16px}
 main>p:nth-of-type(4) a{white-space:nowrap}
-img{cursor:zoom-in}p:has(img){padding:clamp(6px,1.2vw,15px)}
+img{cursor:zoom-in}img[src*="figures/go_"],img[src$="/pathway.png"]{display:block;width:100%;margin:auto}p:has(img){padding:clamp(6px,1.2vw,15px)}
 img[src$="pcoa.png"],img[src$="gsea.png"],img[src$="metabolites.png"],img[src$="A01.png"],img[src$="network.png"]{display:block;margin:auto;width:min(100%,650px)}
 a.top{position:fixed;bottom:12px;right:12px;color:white;background:#00595b;padding:.45em .8em;border-radius:2em;font-size:14px;text-decoration:none}
 @media(max-width:740px){body{font-size:16px}main{padding:8vw 4vw 4em}img[width]{display:block;width:100%;margin:.7em auto}h2{margin-top:1.2em}}

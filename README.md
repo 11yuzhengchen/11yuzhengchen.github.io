@@ -8,6 +8,8 @@ I study gastrointestinal cancer and *Helicobacter pylori* infection. I also work
 
 [CD36](#from-an-exon-to-a-protein-structure) · [Protein structures](#where-do-two-inhibitors-bind-otop1) · [Binding predictions](#evaluating-binding-predictions) · [Regulatory genomics](#do-sequence-predictions-overlap-experimental-evidence) · [Networks](#how-much-does-a-confidence-threshold-change-a-network) · [Enrichment](#which-genes-drive-the-enrichment-results) · [Microbiome](#paired-gut-samples) · [Metabolomics](#mouse-serum-metabolomics) · [Papers](#selected-publications)
 
+Select any figure to view it at full resolution.
+
 ## From an exon to a protein structure
 
 Where does exon 6 sit in the folded CD36 protein? The four transcript models on the left encode two predicted protein sequences. On the right, I mapped the 60 amino acids encoded by exon 6 onto the [human CD36 crystal structure](https://www.rcsb.org/structure/5LGD).
@@ -38,7 +40,7 @@ The alternative leader contains an upstream AUG. I compared the fraction of RNA 
 
 <img src="figures/cd36-2e.png" width="52%" alt="Alternative RNA leaders and candidate upstream reading frame"> <img src="figures/cd36-2f.png" width="44%" alt="Junction use by donor and read type">
 
-[![Inferred ribosomal P sites by donor and counting method](figures/cd36-2g.png)](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/ribo)
+[![Inferred ribosomal P sites by donor and counting method](figures/cd36-2g.png)](figures/cd36-2g.png)
 
 [Recreate the heatmap in R](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/ribo) · At position zero, the share of footprints falls in all three donors when each distinct sequence is counted once.
 
@@ -60,17 +62,17 @@ These two views answer different questions about the same interface. The contact
 
 ## Evaluating binding predictions
 
-[![Docking search volume around the imatinib pocket of Abl kinase](figures/A01.png)](https://www.rcsb.org/structure/1IEP)
+[![Docking search volume around the imatinib pocket of Abl kinase](figures/A01.png)](figures/A01.png)
 
-The green box marks the search volume around the imatinib pocket in [Abl kinase](https://www.rcsb.org/structure/1IEP). A good fit to a pocket and an accurate estimate of binding affinity are separate prediction tasks.
+The green box marks the search volume around the imatinib pocket in [Abl kinase](https://www.rcsb.org/structure/1IEP). The yellow cross marks the center of the search box.
 
 [![Cumulative distributions of ligand pose errors on two test sets](figures/A08.png)](figures/A08.png)
 
-I replotted the [DynamicBind benchmark](https://doi.org/10.1038/s41467-024-45461-2) to compare predicted poses with experimental structures. At any distance on the horizontal axis, the curves give the fraction of poses within that error. Poses beyond 5 Å still count toward the denominator.
+I replotted the [DynamicBind benchmark](https://doi.org/10.1038/s41467-024-45461-2) to compare predicted poses with experimental structures. At any distance on the horizontal axis, the curves give the fraction of poses within that error. The histograms separate the six methods. Each curve uses the number of available top-ranked predictions shown beside its histogram, including errors above 5 Å.
 
 [![Calculated and measured binding free energies across three targets](figures/A16.png)](figures/A16.png)
 
-In this reanalysis of [Ross and colleagues’ data](https://doi.org/10.1038/s42004-023-01019-9), each point compares calculated and measured binding free energy for a ligand. Separate panels show how closely the predictions track the measurements for each protein.
+In this reanalysis of [Ross and colleagues’ data](https://doi.org/10.1038/s42004-023-01019-9), each point compares calculated and measured binding free energy for a ligand. The shaded bands span ±1 and ±2 kcal/mol around the line of equality. Experimental uncertainties were unavailable for factor Xa.
 
 ## Do sequence predictions overlap experimental evidence?
 
@@ -96,13 +98,17 @@ Raising the [STRING](https://string-db.org/) physical association threshold from
 
 Two pathway names can point back to the same set of proteins. I paired enrichment plots with a membership matrix so that readers can see where the evidence overlaps.
 
-<img src="figures/go_bp.png" width="49%" alt="Gene Ontology biological process enrichment"> <img src="figures/pathway.png" width="49%" alt="KEGG pathway enrichment">
+[![Gene Ontology biological process enrichment](figures/go_bp.png)](figures/go_bp.png)
+
+[![KEGG pathway enrichment](figures/pathway.png)](figures/pathway.png)
 
 [![Gene membership across the enriched KEGG pathways](figures/pathway_membership.png)](figures/pathway_membership.png)
 
 [Gene Ontology](https://geneontology.org/) · [KEGG](https://www.kegg.jp/) · The KEGG analysis used 17 annotated targets and a background of 9,295 annotated genes. Benjamini–Hochberg adjustment covered 354 eligible pathways.
 
-<img src="figures/go_mf.png" width="49%" alt="GO molecular functions"> <img src="figures/go_cc.png" width="49%" alt="GO cellular components">
+[![GO molecular functions](figures/go_mf.png)](figures/go_mf.png)
+
+[![GO cellular components](figures/go_cc.png)](figures/go_cc.png)
 
 [Redraw all four enrichment plots in R](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/enrichment)
 
