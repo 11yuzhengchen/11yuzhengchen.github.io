@@ -114,7 +114,7 @@ Two pathway names can point back to the same set of proteins. I paired enrichmen
 
 [![Gene membership across the enriched KEGG pathways](figures/pathway_membership.png)](figures/pathway_membership.png)
 
-[Gene Ontology](https://geneontology.org/) · [KEGG](https://www.kegg.jp/) · The KEGG analysis used 17 annotated targets and a background of 9,295 annotated genes. Benjamini–Hochberg adjustment covered 354 eligible pathways.
+[Gene Ontology](https://geneontology.org/) · [KEGG](https://www.kegg.jp/) · The KEGG analysis used 17 annotated targets and a background of 9,295 annotated genes. Benjamini–Hochberg adjustment covered all 365 pathways with 5 to 500 annotated genes.
 
 [![GO molecular functions](figures/go_mf.png)](figures/go_mf.png)
 
