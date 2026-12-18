@@ -19,12 +19,32 @@ img{cursor:zoom-in}img[src*="figures/go_"],img[src$="/pathway.png"]{display:bloc
 img[src$="pcoa.png"],img[src$="gsea.png"],img[src$="metabolites.png"],img[src$="A01.png"],img[src$="network.png"]{display:block;margin:auto;width:min(100%,650px)}
 a.top{position:fixed;bottom:12px;right:12px;color:white;background:#00595b;padding:.45em .8em;border-radius:2em;font-size:14px;text-decoration:none}
 @media(max-width:740px){body{font-size:16px}main{padding:8vw 4vw 4em}img[width]{display:block;width:100%;margin:.7em auto}h2{margin-top:1.2em}}
+#scores{font-size:clamp(13px,2.1vw,17px);border-block:1px solid #bccdcf;padding:1em 0}
+#scores select{font:inherit;color:inherit;background:white;border:1px solid #719393;border-radius:4px;padding:.25em}
+#scores table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+#scores :is(th,td){padding:.32em;border-bottom:1px solid #dfe7e8}
+#scores th:first-child{text-align:left}
+#scores caption{text-align:left;margin:.8em 0 .3em}
+#scores td.best{color:#00595b;background:#def1ec;font-weight:700}
 </style>
 <main>
 {% capture portfolio %}{% include_relative README.md %}{% endcapture %}
 {{ portfolio | markdownify }}
 </main>
 <a class="top" href="#zhengchen-yu">↑ Top</a>
+<section id="scores" hidden>
+<label>Compare prediction errors
+<select id="mask">
+<option value="256,0">256 µm blocks</option>
+<option value="256,128">256 µm · half-block shift</option>
+<option value="512,0">512 µm blocks</option>
+<option value="512,256">512 µm · half-block shift</option>
+</select></label>
+<table>
+<caption>Mean negative log likelihood per tile. Lower is better. The map above shows the original 256 µm grid.</caption>
+<thead><tr><th>Donor</th><th>Depth only</th><th>Single scale</th><th>Multiscale</th></tr></thead>
+<tbody aria-live="polite"></tbody></table>
+</section>
 <script>
 document.querySelectorAll('main img').forEach((img,i)=>{
   if(i>1) img.loading='lazy'
@@ -35,4 +55,31 @@ document.querySelectorAll('main img').forEach((img,i)=>{
     a.append(img)
   }
 })
+
+const scores = `{% include_relative spatial/scores.csv %}`.trim().split(/\r?\n/).slice(1)
+  .map(line=>line.replaceAll('"','').split(','))
+const panel=document.querySelector('#scores')
+const mask=panel.querySelector('select')
+document.querySelector('img[src="spatial/maps.png"]').closest('p').after(panel)
+function displayScores(){
+  const body=panel.querySelector('tbody')
+  body.replaceChildren()
+  for(const row of scores){
+    if(row.slice(1,3).join(',')!==mask.value) continue
+    const tr=body.insertRow()
+    const donor=document.createElement('th')
+    donor.scope='row'
+    donor.textContent=row[0].replace('CRC','')
+    tr.append(donor)
+    const values=row.slice(5,8).map(Number)
+    for(const v of values){
+      const td=tr.insertCell()
+      td.textContent=v.toFixed(5)
+      if(v===Math.min(...values)) td.className='best'
+    }
+  }
+}
+mask.addEventListener('change',displayScores)
+displayScores()
+panel.hidden=false
 </script></html>

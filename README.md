@@ -2,13 +2,23 @@
 
 **Bioinformatics · Zhejiang University**
 
-I study gastrointestinal cancer and *Helicobacter pylori* infection. I also work on clinical questions in maternal and fetal health. I use sequencing data to study how RNA is processed and structural models to see where those changes might matter. The examples below include public datasets and selected figures from experimental projects.
+I study gastrointestinal cancers and *Helicobacter pylori* infection at Zhejiang University. I use spatial transcriptomics to study how gene expression varies across tissue and structural biology to explore how RNA splicing can change a protein. My clinical research also covers maternal and fetal health.
 
 [Google Scholar](https://scholar.google.com/citations?user=i-G_apIAAAAJ) · [ORCID](https://orcid.org/0000-0003-0192-0872) · [GitHub](https://github.com/11yuzhengchen)
 
-[CD36](#from-an-exon-to-a-protein-structure) · [Protein structures](#where-do-two-inhibitors-bind-otop1) · [Binding predictions](#evaluating-binding-predictions) · [Regulatory genomics](#do-sequence-predictions-overlap-experimental-evidence) · [Networks](#how-much-does-a-confidence-threshold-change-a-network) · [Enrichment](#which-genes-drive-the-enrichment-results) · [Microbiome](#paired-gut-samples) · [Metabolomics](#mouse-serum-metabolomics) · [Papers](#selected-publications)
+[Spatial modeling](#predicting-gene-expression-across-tissue) · [CD36](#from-an-exon-to-a-protein-structure) · [Protein structures](#where-do-two-inhibitors-bind-otop1) · [Binding predictions](#evaluating-binding-predictions) · [Regulatory genomics](#do-sequence-predictions-overlap-experimental-evidence) · [Networks](#how-much-does-a-confidence-threshold-change-a-network) · [Enrichment](#which-genes-drive-the-enrichment-results) · [Microbiome](#paired-gut-samples) · [Metabolomics](#mouse-serum-metabolomics) · [Papers](#selected-publications)
 
 Select any figure to view it at full resolution.
+
+## Predicting gene expression across tissue
+
+How well can neighboring tissue predict gene expression in a missing patch? I masked blocks in three colorectal cancer sections from [GSE280315](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280315) and predicted *GPT2* counts in 24,313 tiles.
+
+[![Observed GPT2 expression and predictions at one or multiple spatial scales](spatial/maps.png)](spatial/maps.png)
+
+Most of the improvement came from using local expression. Combining scales gave a smaller gain in all three sections at 256 µm. When I doubled the block width, one section favored a single scale under both grid alignments.
+
+[Explore the model and reproduce the analysis in R](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/spatial)
 
 ## From an exon to a protein structure
 
@@ -16,7 +26,7 @@ Where does exon 6 sit in the folded CD36 protein? The four transcript models on 
 
 <img src="figures/cd36-2a.png" width="54%" alt="Four GENCODE v50 transcript models and two predicted CD36 sequences"> <img src="figures/cd36-2b.png" width="44%" alt="CD36 ectodomain with residues 144–203 in purple and palmitate in gold">
 
-The two residues flanking the purple segment are 21.8 Å apart in this structure. How the protein folds after exon skipping remains an open question. [Recalculate the distance from 5LGD](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/structure).
+The two residues flanking the purple segment are 21.8 Å apart in this structure. [Recalculate the distance from 5LGD](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/structure).
 
 ## Which splice events occur on the same RNA molecule?
 
@@ -68,11 +78,11 @@ The green box marks the search volume around the imatinib pocket in [Abl kinase]
 
 [![Cumulative distributions of ligand pose errors on two test sets](figures/A08.png)](figures/A08.png)
 
-I replotted the [DynamicBind benchmark](https://doi.org/10.1038/s41467-024-45461-2) to compare predicted poses with experimental structures. At any distance on the horizontal axis, the curves give the fraction of poses within that error. The histograms separate the six methods. Each curve uses the number of available top-ranked predictions shown beside its histogram, including errors above 5 Å.
+I replotted the [DynamicBind benchmark](https://doi.org/10.1038/s41467-024-45461-2) to compare predicted poses with experimental structures. At any distance on the horizontal axis, the curves give the fraction of poses within that error. The histograms separate the six methods. Each curve uses the number of available top-ranked predictions shown beside its histogram, including errors above 5 Å. Of the 894 predictions below 2 Å, 126 exceeded the study’s clash score cutoff of 0.35.
 
 [![Calculated and measured binding free energies across three targets](figures/A16.png)](figures/A16.png)
 
-In this reanalysis of [Ross and colleagues’ data](https://doi.org/10.1038/s42004-023-01019-9), each point compares calculated and measured binding free energy for a ligand. The shaded bands span ±1 and ±2 kcal/mol around the line of equality. Experimental uncertainties were unavailable for factor Xa.
+In this reanalysis of [Ross and colleagues’ data](https://doi.org/10.1038/s42004-023-01019-9), each point compares calculated and measured binding free energy for a ligand. The shaded bands span ±1 and ±2 kcal/mol around the line of equality. The reference data include experimental uncertainties for all MCL1 ligands and all galectin-3 ligands except 18i. For factor Xa, only prediction uncertainties are available.
 
 ## Do sequence predictions overlap experimental evidence?
 
@@ -80,7 +90,7 @@ I scanned the human *GLS* promoter with [JASPAR](https://jaspar.elixir.no/) moti
 
 [![Predicted JUN and AP-1 motifs and local sequence alignments across species](figures/gls.png)](figures/gls.png)
 
-The displayed P values are nominal. A motif match alone cannot establish JUN binding. For R2, only three primate sequences could be aligned, so the comparison tells us little about conservation in rodents.
+The displayed P values are nominal. The sequence scan identifies candidates for binding assays. At R2, the alignment covers three primate species.
 
 ## How much does a confidence threshold change a network?
 
@@ -90,7 +100,7 @@ I matched 25 human dasatinib targets from [ChEMBL 37](https://www.ebi.ac.uk/chem
 
 [![STRING physical associations at a score of 0.7](figures/network.png)](figures/network.png)
 
-Raising the [STRING](https://string-db.org/) physical association threshold from 0.4 to 0.7 reduces the edge count from 56 to 23. Six proteins have no qualifying links at 0.7, up from one at 0.4. These associations can reflect membership in a complex and cannot establish drug efficacy.
+Raising the [STRING](https://string-db.org/) physical association threshold from 0.4 to 0.7 reduces the edge count from 56 to 23. Six proteins have no qualifying links at 0.7, up from one at 0.4. The physical network includes proteins that occur in the same complex.
 
 [Reproduce the threshold comparison in Python](https://github.com/11yuzhengchen/11yuzhengchen.github.io/tree/main/network)
 
@@ -132,7 +142,7 @@ Each column represents one mouse. Row standardization highlights variation acros
 
 [![Running enrichment score for the pentose phosphate pathway under two dissolved oxygen conditions](figures/gsea.png)](figures/gsea.png)
 
-This separate microbial analysis compares two dissolved oxygen conditions. The tick marks locate pathway genes in the ranked list. The positive enrichment score did not meet a 5% false discovery rate threshold (q = 0.102).
+This separate microbial analysis compares two dissolved oxygen conditions. The tick marks locate pathway genes in the ranked list. The pentose phosphate pathway had a normalized enrichment score of 1.517 (experiment-wide q = 0.102).
 
 ## Selected publications
 
